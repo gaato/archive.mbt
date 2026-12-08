@@ -112,7 +112,7 @@ test "a real locator target with conflicting classic fields stays classic" {
       let plain = write(archive)
       let real_end = 512 + plain.length() - 22 - comment.length()
       let prefix = @buffer.Buffer()
-      prefix.write_bytes(Bytes::make(target.to_int(), b'p'))
+      prefix.write_bytesview(Bytes::make(target.to_int(), b'p'))
       prefix.write_uint_le(ZIP64_EOCD_SIG)
       prefix.write_uint64_le(real_end.to_uint64() - 20UL - target - 12UL)
       prefix.write_uint16_le((45).to_uint16())
@@ -123,7 +123,7 @@ test "a real locator target with conflicting classic fields stays classic" {
       prefix.write_uint64_le(count)
       prefix.write_uint64_le(size)
       prefix.write_uint64_le(offset)
-      prefix.write_bytes(Bytes::make(512 - prefix.length(), b'p'))
+      prefix.write_bytesview(Bytes::make(512 - prefix.length(), b'p'))
       let bytes = prefix.to_bytes() + plain
       assert_eq(read_all(bytes).get(name), Some(b""[:]))
       assert_eq(read_member(bytes, listing(bytes), 0, 1), b"")
@@ -137,7 +137,7 @@ test "eager and range readers skip framed directory signatures" {
     let signature = @buffer.Buffer()
     signature.write_uint_le(DIRECTORY_SIGNATURE_SIG)
     signature.write_uint16_le(size.to_uint16())
-    signature.write_bytes(Bytes::make(size, b's'))
+    signature.write_bytesview(Bytes::make(size, b's'))
     let signature = signature.to_bytes()
     for comment in [b"", b"PK\x05\x06" + Bytes::make(18, 0)] {
       let archive = Archive()

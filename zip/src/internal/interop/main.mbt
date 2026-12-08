@@ -14,7 +14,7 @@ fn main raise {
     for known_size in [true, false] {
       let sink = @buffer.Buffer()
       let writer = @zip.Writer(
-        bytes => sink.write_bytes(bytes.to_owned()),
+        bytes => sink.write_bytesview(bytes.to_owned()),
         level~,
       )
       if known_size {

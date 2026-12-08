@@ -117,7 +117,7 @@ test "zip round-trips empty and zero-length payloads" {
 ///|
 test "zip write with max_output_bytes sizes a data-descriptor entry correctly" {
   let output = @buffer.Buffer()
-  let writer = @zip.Writer(chunk => output.write_bytes(chunk))
+  let writer = @zip.Writer(chunk => output.write_bytesview(chunk))
   writer.begin_entry("d.txt")
   writer.write(b"limited descriptor payload")
   writer.end_entry()
@@ -141,7 +141,7 @@ test "zip write with preserve=true re-emits a read archive byte-for-byte" {
 ///|
 test "zip write with preserve=true round-trips a data-descriptor entry byte-for-byte" {
   let output = @buffer.Buffer()
-  let writer = @zip.Writer(chunk => output.write_bytes(chunk))
+  let writer = @zip.Writer(chunk => output.write_bytesview(chunk))
   writer.begin_entry("desc.txt")
   writer.write(b"streamed payload")
   writer.end_entry()
@@ -237,7 +237,7 @@ test "zip Archive::copy isolates entry and comment mutations" {
 ///|
 test "zip Archive::copy preserves source records for byte-preserving writes" {
   let output = @buffer.Buffer()
-  let writer = @zip.Writer(chunk => output.write_bytes(chunk))
+  let writer = @zip.Writer(chunk => output.write_bytesview(chunk))
   writer.add("a.txt", b"alpha", compression=Store)
   writer.begin_entry("b.txt")
   writer.write(b"beta beta")
@@ -402,7 +402,7 @@ let py_complex : Bytes = [
 fn repeat_bytes(unit : Bytes, count : Int32) -> Bytes {
   let buf = @buffer.Buffer()
   for _ in 0..<count {
-    buf.write_bytes(unit)
+    buf.write_bytesview(unit)
   }
   buf.to_bytes()
 }

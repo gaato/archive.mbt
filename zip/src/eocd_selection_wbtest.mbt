@@ -4,7 +4,7 @@
 test "EOCD fallback: classic must pass the directory signature probe after ZIP64 fails" {
   let bytes = @buffer.Buffer()
   bytes.write_uint_le(CENTRAL_HEADER_SIG)
-  bytes.write_bytes(Bytes::make(72, 0))
+  bytes.write_bytesview(Bytes::make(72, 0))
   // Classic claims [76, 158) as its directory: this signature record is
   // well-framed there, but it is not a central-directory file header.
   bytes.write_uint_le(DIRECTORY_SIGNATURE_SIG)
@@ -28,7 +28,7 @@ test "EOCD fallback: classic must pass the directory signature probe after ZIP64
   bytes.write_uint64_le(82UL)
   bytes.write_uint_le(1U)
   assert_eq(bytes.length(), 158)
-  bytes.write_bytes(classic_eocd(0, 0, 0, 0, 82, 0))
+  bytes.write_bytesview(classic_eocd(0, 0, 0, 0, 82, 0))
   let bytes = bytes.to_bytes()
   for read in [() => ignore(read_all(bytes)), () => ignore(listing(bytes))] {
     let ZipError(kind, message) = @test.expect_error(read)

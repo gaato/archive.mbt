@@ -9,7 +9,7 @@ test "known-size chunked headers reserve ZIP64 with each codec's size bound" {
         0xffff_ffff_ffff_ffffUL,
       ] {
       let sink = @buffer.Buffer()
-      let writer = Writer(bytes => sink.write_bytes(bytes.to_owned()))
+      let writer = Writer(bytes => sink.write_bytesview(bytes.to_owned()))
       writer.begin_entry("x", compression~, size~)
       let expected = size >= 0xffff_ffffUL ||
         (size > 0UL && !(compression is Store))

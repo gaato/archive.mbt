@@ -32,9 +32,9 @@ test "agreeing ZIP64 prefix decoy retries classic before limits" {
       let prefix = @buffer.Buffer()
       // With PK at 57 the false ZIP64 directory passes the tier probe but
       // fails full parsing; classic must be probed again and still succeed.
-      prefix.write_bytes(Bytes::make(57, b'p'))
-      prefix.write_bytes(fake_header)
-      prefix.write_bytes(Bytes::make(62, b'p'))
+      prefix.write_bytesview(Bytes::make(57, b'p'))
+      prefix.write_bytesview(fake_header)
+      prefix.write_bytesview(Bytes::make(62, b'p'))
       prefix.write_uint_le(ZIP64_EOCD_SIG)
       prefix.write_uint64_le(end.to_uint64() - 20UL - 123UL - 12UL)
       prefix.write_uint16_le((45).to_uint16())
@@ -45,7 +45,7 @@ test "agreeing ZIP64 prefix decoy retries classic before limits" {
       prefix.write_uint64_le(1UL)
       prefix.write_uint64_le(66UL)
       prefix.write_uint64_le(57UL)
-      prefix.write_bytes(Bytes::make(512 - prefix.length(), b'p'))
+      prefix.write_bytesview(Bytes::make(512 - prefix.length(), b'p'))
       let bytes = prefix.to_bytes() + plain
       assert_eq(
         read_all(

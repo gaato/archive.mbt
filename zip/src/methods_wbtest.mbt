@@ -71,7 +71,7 @@ fn read_member(
   for input = b"", steps = 0 {
     guard steps < 100000 else { fail("entry reader failed to progress") }
     let step = reader.step(input, scratch.mut_view())
-    out.write_bytes(Bytes::from_array(scratch[:reader.last_produced()]))
+    out.write_bytesview(Bytes::from_array(scratch[:reader.last_produced()]))
     match step {
       Done => return out.to_bytes()
       NeedMoreOutput => continue b"", steps + 1
@@ -89,7 +89,7 @@ test "all methods: whole, chunked, mixed entries, levels and output slices" {
   for level in 0..<=9 {
     let archive = Archive()
     let sink = @buffer.Buffer()
-    let writer = Writer(bytes => sink.write_bytes(bytes.to_owned()), level~)
+    let writer = Writer(bytes => sink.write_bytesview(bytes.to_owned()), level~)
     for compression in [Store, Deflate, Zstandard] {
       let name = "\{compression.code()}"
       archive.add(name, data, compression~)
@@ -118,7 +118,7 @@ test "all methods: whole, chunked, mixed entries, levels and output slices" {
 test "SFX prefixes: classic, ZIP64, long comments and preservation" {
   for zip64 in [false, true] {
     let sink = @buffer.Buffer()
-    let writer = Writer(bytes => sink.write_bytes(bytes.to_owned()))
+    let writer = Writer(bytes => sink.write_bytesview(bytes.to_owned()))
     if zip64 {
       writer.begin_entry("x", compression=Zstandard)
     } else {

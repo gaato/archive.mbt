@@ -16,7 +16,7 @@ fn fresh_stream(
       scratch.mut_view(),
       action=Finish,
     )
-    out.write_bytes(
+    out.write_bytesview(
       borrowed_zip_buffer_bytes(scratch)[:encoder.last_produced()],
     )
     let position = position + encoder.last_consumed()
@@ -51,7 +51,7 @@ test "chunked encoders and scratch are reused across method switches without cha
   ]
   for level in 0..<=9 {
     let sink = @buffer.Buffer()
-    let writer = Writer(bytes => sink.write_bytes(bytes), level~)
+    let writer = Writer(bytes => sink.write_bytesview(bytes), level~)
     let expected : Array[Bytes] = []
     let mut first_deflate : &@codec_bytes.Encode? = None
     let mut first_zstd : &@codec_bytes.Encode? = None
@@ -166,7 +166,7 @@ test "collecting full 64 KiB sink chunks remains safe across entries" {
           full += 1
         }
         chunks.push(view.to_owned())
-        immediate.write_bytes(view)
+        immediate.write_bytesview(view)
       },
       level=0,
     )
@@ -184,7 +184,7 @@ test "collecting full 64 KiB sink chunks remains safe across entries" {
     assert_true(full >= 2)
     let collected = @buffer.Buffer()
     for chunk in chunks {
-      collected.write_bytes(chunk)
+      collected.write_bytesview(chunk)
     }
     assert_true(collected.to_bytes() == immediate.to_bytes())
     let archive = read_all(collected.to_bytes())

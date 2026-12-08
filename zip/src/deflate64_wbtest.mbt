@@ -17,7 +17,7 @@ test "Deflate64 is read-only in whole, preserved and streaming writes" {
     expect_zip_kind(() => ignore(write(decoded, preserve~)), InvalidArgument)
   }
   let sink = @buffer.Buffer()
-  let writer = Writer(bytes => sink.write_bytes(bytes))
+  let writer = Writer(bytes => sink.write_bytesview(bytes))
   expect_writer_error(
     () => writer.add("x", b"hello", compression=Deflate64),
     InvalidArgument,
@@ -53,7 +53,7 @@ test "Deflate levels 10 through 12 pass unchanged through all writer paths" {
   let mut state = 0x2545f491U
   while out.length() < 5000 {
     state = state * 1103515245U + 12345U
-    out.write_bytes(words[((state >> 16) & 7).reinterpret_as_int()])
+    out.write_bytesview(words[((state >> 16) & 7).reinterpret_as_int()])
   }
   let data = out.to_bytes()[:5000].to_owned()
   assert_true(
@@ -64,7 +64,7 @@ test "Deflate levels 10 through 12 pass unchanged through all writer paths" {
     let archive = Archive()
     archive.add("x", data)
     let sink = @buffer.Buffer()
-    let writer = Writer(bytes => sink.write_bytes(bytes), level~)
+    let writer = Writer(bytes => sink.write_bytesview(bytes), level~)
     writer.add("whole", data)
     writer.begin_entry("chunked", size=data.length().to_uint64())
     for start = 0; start < data.length(); start = start + 53 {

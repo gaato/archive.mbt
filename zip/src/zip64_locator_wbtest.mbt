@@ -1,7 +1,7 @@
 ///|
 fn stored_archive_with_comment(comment : Bytes) -> Bytes raise {
   let sink = @buffer.Buffer()
-  let writer = Writer(bytes => sink.write_bytes(bytes))
+  let writer = Writer(bytes => sink.write_bytesview(bytes))
   writer.begin_entry("x", compression=Store)
   writer.write(b"payload")
   writer.end_entry()

@@ -97,7 +97,7 @@ fn read_entry(
   let bytes = for input = (b"" : BytesView) {
     let status = reader.step(input, out.mut_view())
     // Every step may produce output, `Done` included.
-    content.write_bytes(Bytes::from_array(out[:reader.last_produced()]))
+    content.write_bytesview(Bytes::from_array(out[:reader.last_produced()]))
     match status {
       NeedRead(range) => continue fetch(range)
       NeedMoreOutput => continue b""
