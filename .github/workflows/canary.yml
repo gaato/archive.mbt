@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   canary:
-    uses: gaato/.github/.github/workflows/moonbit-canary.yml@main
+    uses: gaato/.github/.github/workflows/moonbit-canary.yml@0ae31225358b0d9a6163e11d8c6dc46a08087ce0 # main
     with:
       # The reference tools CI installs for the interop and oracle checks.
       setup: apt-get update && apt-get install -y python3 zip unzip 7zip build-essential
