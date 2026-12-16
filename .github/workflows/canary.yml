@@ -2,7 +2,7 @@ name: Canary
 
 on:
   schedule:
-    # 07:47 JST, after gaato/moonbit-docker rebuilds the latest and nightly images.
+    # 07:47 JST, after gaato/moonbit-docker rebuilds the toolchain images.
     - cron: "47 22 * * *"
   workflow_dispatch:
 
@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   canary:
-    uses: gaato/.github/.github/workflows/moonbit-canary.yml@main
+    uses: gaato/.github/.github/workflows/moonbit-canary.yml@bf15f14c994b893a26fcf32a5404e0d34b144ebd # main
     with:
       # The reference tools CI installs for the interop and oracle checks.
       setup: apt-get update && apt-get install -y python3 zip unzip 7zip build-essential
